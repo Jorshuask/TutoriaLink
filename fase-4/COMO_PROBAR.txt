@@ -1,0 +1,23 @@
+TutoriaLink - Version con PHP y MySQL
+=====================================
+
+Que se necesita
+- XAMPP (Apache y MySQL encendidos en el panel de control).
+
+Pasos
+1. Copiar la carpeta "tutorialink" dentro de C:\xampp\htdocs\
+2. Abrir http://localhost/phpmyadmin
+3. Ir a la pestana Importar y elegir base_de_datos\tutorialink.sql
+   (crea la base "tutorialink" con datos de prueba; si ya existia, la vuelve a crear).
+4. Abrir http://localhost/tutorialink
+
+Cuentas de prueba (todas con la clave 1234)
+- laura@utp.ac.pa   estudiante
+- ana@utp.ac.pa     tutora (tambien carlos@utp.ac.pa y sofia@utp.ac.pa)
+- admin@utp.ac.pa   administrador
+
+Si MySQL tiene clave para root, cambiarla en tutorialink\comun\conexion.php
+
+Documentacion (diagramas, base de datos, capturas y casos de prueba):
+- docs\Documentacion_Fase4_Grupo8_TutoriaLink.pdf
+- docs\Casos_de_prueba_TutoriaLink_Fase4.pdf

@@ -1,0 +1,660 @@
+/* TutoriaLink. Estilos compartidos por todas las paginas HTML. */
+:root {
+    --azul-oscuro: #17365d;
+    --azul: #365fa8;
+    --texto: #1f2937;
+    --borde: #d6dbe1;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    background: #f7f8fa;
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+h1, h2, h3, p { margin-top: 0; }
+h1 { color: var(--azul-oscuro); font-size: 25px; font-weight: 600; margin-bottom: 24px; }
+h2 { color: var(--azul-oscuro); font-size: 19px; }
+h3 { font-size: 16px; }
+p { margin-bottom: 12px; }
+a { color: var(--azul); }
+button, input, select, textarea { font: inherit; }
+button, .btn { cursor: pointer; min-height: 44px; }
+label { display: block; font-size: 14px; font-weight: 600; margin-top: 12px; margin-bottom: 6px; }
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #707b88;
+    border-radius: 3px;
+    background: white;
+    color: var(--texto);
+}
+textarea { min-height: 100px; resize: vertical; }
+:focus-visible { outline: 3px solid #ad5000; outline-offset: 4px; box-shadow: 0 0 0 2px white; }
+.contenido:focus-visible { outline: none; box-shadow: none; }
+.saltar { position: absolute; left: -9999px; }
+.saltar:focus { left: 10px; top: 10px; background: white; padding: 12px; z-index: 10; }
+
+/* Encabezado y navegacion. */
+.topbar {
+    background: var(--azul-oscuro);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 12px 28px;
+    min-height: 64px;
+}
+.logo { display: block; flex: none; width: 240px; height: 60px; border-radius: 6px; overflow: hidden; }
+.logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.menu { display: flex; flex: 1; flex-wrap: wrap; justify-content: flex-end; gap: 16px; margin-left: auto; }
+.menu a { color: white; font-size: 14px; padding: 8px 0; text-decoration: none; }
+.menu a.activo { font-weight: bold; }
+.menu a:hover { background: #254a79; }
+#menu { display: none; background: white; color: var(--azul-oscuro); border: 0; border-radius: 4px; padding: 8px 14px; }
+#aviso:not(:empty) { padding: 14px 28px; background: #dbe8f5; color: var(--azul-oscuro); }
+.contenido { max-width: 1200px; margin: auto; padding: 30px 32px 32px; min-height: 65vh; }
+
+/* Botones, tarjetas y listas. */
+.btn {
+    display: inline-block;
+    border: 1px solid var(--azul);
+    border-radius: 4px;
+    padding: 9px 16px;
+    background: var(--azul);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.btn.sec { background: white; color: var(--azul); }
+.btn.peligro { background: white; color: #a12828; border-color: #a12828; }
+.tarjeta { background: white; border: 1px solid var(--borde); border-radius: 5px; padding: 18px; overflow-wrap: anywhere; }
+.tarjeta + .tarjeta, #listaMaterias, #listaUsuarios { margin-top: 14px; }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.layout { display: grid; grid-template-columns: 260px 1fr; gap: 22px; }
+.res { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.info { flex: 1; min-width: 180px; }
+.foto { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #4472c4; color: white; font-weight: bold; flex: none; }
+.chip { display: inline-block; background: #dbe8f5; color: var(--azul-oscuro); border-radius: 20px; padding: 3px 10px; font-size: 12px; margin: 0 4px 4px 0; }
+.estado { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+.estado.ok { background: #e3f4ea; color: #1e7b45; }
+.estado.pend { background: #fdf1d8; color: #92600e; }
+.estado.no { background: #fbe4e4; color: #a12828; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+.stats b { display: block; font-size: 30px; color: var(--azul-oscuro); }
+.detalle { border-left: 4px solid #4472c4; padding-left: 15px; margin-top: 15px; }
+
+/* Acceso y formularios. */
+.acceso { max-width: 440px; margin: 40px auto; padding: 28px; }
+.acceso button { width: 100%; margin-top: 24px; }
+.enlace-registro { margin-top: 20px; text-align: center; }
+.muted, .nota-campo, .intro-formulario { color: #53606e; font-size: 14px; }
+.formulario { max-width: 680px; }
+.formulario > button, #filtros > button, .seguimiento > button { margin-top: 18px; }
+.ajustes { max-width: 900px; margin-top: 6px; }
+.seccion-formulario { margin: 0; padding: 0 0 28px; border: 0; min-width: 0; }
+.ajustes h2, .ajustes legend { font-size: 17px; font-weight: 600; color: #283747; margin: 0 0 18px; padding: 0; }
+.ajustes label { font-weight: 400; font-size: 15px; margin-top: 0; }
+.datos-perfil { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+.campo-perfil { min-width: 0; }
+.biografia { grid-column: 1 / -1; }
+fieldset.seccion-formulario { border-top: 1px solid var(--borde); padding-top: 22px; }
+fieldset legend { float: left; width: 100%; margin-bottom: 12px; }
+fieldset legend + * { clear: both; }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; max-width: 680px; }
+.opciones label { display: flex; align-items: center; padding: 9px 0; min-height: 44px; gap: 10px; margin: 0; }
+.opciones input { width: 17px; height: 17px; accent-color: var(--azul); flex: none; }
+.columnas-disponibilidad { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 28px; }
+.columnas-disponibilidad .opciones { grid-template-columns: 1fr; }
+.pie-formulario { border-top: 1px solid var(--borde); padding: 20px 0; }
+
+/* Tableta. */
+@media (max-width: 1024px) {
+    .topbar { gap: 14px; }
+    .menu { gap: 12px; }
+    .layout { grid-template-columns: 220px 1fr; }
+}
+
+/* Movil. */
+@media (max-width: 600px) {
+    .topbar { padding: 14px 16px; }
+    .logo { width: 190px; height: 48px; }
+    #menu { display: block; margin-left: auto; }
+    .menu { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-end; }
+    .menu.abierto { display: flex; }
+    .menu a { padding: 8px 4px; }
+    .contenido { padding: 24px 16px; }
+    h1 { font-size: 23px; }
+    .layout, .stats, .datos-perfil, .columnas-disponibilidad, .opciones { grid-template-columns: 1fr; }
+    .datos-perfil, .columnas-disponibilidad { gap: 20px; }
+    .acciones .btn { flex: 1; text-align: center; }
+    .res { align-items: flex-start; }
+    .acceso { margin: 20px auto; padding: 20px; }
+    .columnas-disponibilidad { margin-top: 20px; }
+    .seccion-formulario { padding-bottom: 20px; }
+}
+
+/* Avisos y errores: informacion visual y programatica, sin depender del audio. */
+.obligatorio { font-size: 0.85em; font-weight: normal; }
+.mensaje-error:empty { display: none; }
+.mensaje-error:not(:empty) {
+    margin: 16px auto;
+    max-width: 1136px;
+    padding: 12px 16px;
+    border: 2px solid #a12828;
+    background: #fff4f4;
+    color: #861f1f;
+}
+[aria-invalid="true"] { border: 2px solid #a12828; }
+/* Respetar alto contraste del sistema, sin forzar la paleta original. */
+@media (forced-colors: active) {
+    .btn, input, select, textarea { border: 1px solid ButtonText; }
+    .estado, .chip { border: 1px solid CanvasText; }
+    :focus-visible { outline: 3px solid Highlight; }
+}
+
+
+/* Ajustes responsive de TutoriaLink.
+   Menu movil, lectura, formularios y paneles en pantallas pequenas. */
+
+/* Evita que un elemento ancho provoque desplazamiento de toda la pagina. */
+html {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-width: 320px;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img, video, iframe {
+    max-width: 100%;
+}
+
+/* Boton hamburguesa: el nombre accesible se conserva en aria-label. */
+#menu {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    font-size: 0;
+    line-height: 0;
+}
+
+#menu::before {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 16px;
+    background:
+        linear-gradient(currentColor, currentColor) top / 22px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 22px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) bottom / 22px 2px no-repeat;
+}
+
+#menu:focus-visible {
+    outline-offset: 3px;
+}
+
+/* En tablet y movil se utiliza navegacion desplegable. */
+@media (max-width: 760px) {
+    .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 16px;
+    }
+
+    .logo {
+        width: min(190px, calc(100% - 60px));
+        height: auto;
+        aspect-ratio: 4 / 1;
+    }
+
+    #menu {
+        display: inline-flex;
+        margin-left: auto;
+        color: var(--azul-oscuro);
+        background: #fff;
+        border: 1px solid rgba(255,255,255,.7);
+        border-radius: 6px;
+    }
+
+    .menu {
+        display: none;
+        flex: 0 0 100%;
+        width: 100%;
+        min-width: 0;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 2px;
+        margin: 4px 0 0;
+        padding: 8px;
+        background: #21466f;
+        border-radius: 6px;
+    }
+
+    .menu.abierto {
+        display: flex;
+    }
+
+    .menu a {
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .menu a:hover,
+    .menu a:focus-visible,
+    .menu a.activo {
+        background: #365f8b;
+    }
+
+    .contenido {
+        width: 100%;
+        max-width: 100%;
+        padding: 24px 18px 30px;
+    }
+
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .datos-perfil,
+    .columnas-disponibilidad {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .opciones {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .tarjeta,
+    .campo-perfil,
+    .formulario {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    input, select, textarea {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Las tablas, si aparecen, se desplazan dentro de su propio espacio. */
+    table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Telefonos. */
+@media (max-width: 600px) {
+    .topbar {
+        padding: 10px 14px;
+    }
+
+    .logo {
+        width: min(175px, calc(100% - 58px));
+    }
+
+    .contenido {
+        padding: 20px 14px 28px;
+    }
+
+    h1 {
+        font-size: clamp(21px, 6vw, 24px);
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+        margin-bottom: 18px;
+    }
+
+    h2 {
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    h3 {
+        overflow-wrap: anywhere;
+    }
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        margin: 16px 0;
+    }
+
+    .stats b {
+        font-size: 26px;
+    }
+
+    .tarjeta {
+        padding: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .acciones {
+        align-items: stretch;
+    }
+
+    .acciones .btn {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .res {
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    .info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .acceso {
+        width: 100%;
+        max-width: 440px;
+        margin: 18px auto;
+        padding: 18px;
+    }
+
+    .columnas-disponibilidad {
+        margin-top: 18px;
+    }
+
+    .seccion-formulario {
+        padding-bottom: 18px;
+    }
+
+    .pie-formulario {
+        padding: 16px 0;
+    }
+
+    #aviso:not(:empty) {
+        padding: 12px 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .mensaje-error:not(:empty) {
+        margin: 12px 14px;
+        padding: 12px;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Telefonos estrechos. */
+@media (max-width: 380px) {
+    .topbar {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .contenido {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .acceso {
+        padding: 15px;
+    }
+
+    .stats b {
+        font-size: 24px;
+    }
+}
+
+/* Estilos nuevos de la version con PHP. */
+
+/* Texto que solo leen los lectores de pantalla. */
+.oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Mensaje de exito que deja una accion. */
+#aviso {
+    padding: 14px 28px;
+    background: #dbe8f5;
+    color: var(--azul-oscuro);
+}
+
+/* Formularios dentro de la lista de botones. */
+.acciones form {
+    margin: 0;
+}
+
+/* Tablas del administrador. */
+.tabla-contenedor {
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+}
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+.tabla th {
+    background: var(--azul-oscuro);
+    color: white;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 14px;
+}
+.tabla td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--borde);
+    vertical-align: middle;
+}
+.tabla form {
+    margin: 0;
+}
+
+.buscador {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 18px;
+    max-width: 680px;
+}
+.buscador label {
+    width: 100%;
+    margin: 0;
+}
+.buscador input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.fila-materia {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+}
+.fila-materia label {
+    width: 100%;
+    margin: 0;
+}
+.fila-materia input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.pie {
+    text-align: center;
+    color: #53606e;
+    font-size: 13px;
+    padding: 18px;
+}
+
+/* En el celular las tablas se leen como tarjetas. */
+@media (max-width: 600px) {
+    .tabla thead {
+        display: none;
+    }
+    .tabla tr {
+        display: block;
+        border-top: 1px solid var(--borde);
+        padding: 8px 0;
+    }
+    .tabla td {
+        display: block;
+        border: 0;
+        padding: 4px 12px;
+    }
+}
+
+/* Separacion del boton en los filtros de busqueda. */
+.layout form > button {
+    margin-top: 18px;
+}
+
+/* Cuadricula de disponibilidad: filas = horas, columnas = dias. */
+.tabla-horario-contenedor {
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+    max-width: 760px;
+    margin-top: 16px;
+}
+.tabla-horario {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+.tabla-horario thead th {
+    background: var(--azul-oscuro);
+    color: white;
+    padding: 10px 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.tabla-horario tbody th {
+    color: var(--azul-oscuro);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+.tabla-horario td {
+    border-top: 1px solid var(--borde);
+    border-left: 1px solid var(--borde);
+    padding: 0;
+}
+.tabla-horario tbody tr:nth-child(even) {
+    background: #f5f7fa;
+}
+.casilla {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    margin: 0;
+    cursor: pointer;
+}
+.casilla:hover {
+    background: #e3ecf8;
+}
+.casilla input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--azul);
+    cursor: pointer;
+}
+.casilla:has(input:checked) {
+    background: #dbe8f5;
+}
+
+/* En el celular se achican los nombres de los dias y la tabla se puede deslizar. */
+@media (max-width: 600px) {
+    .tabla-horario thead th {
+        font-size: 12px;
+        padding: 8px 2px;
+    }
+    .tabla-horario tbody th {
+        font-size: 12px;
+        padding: 0 6px;
+    }
+    .casilla {
+        min-height: 44px;
+    }
+}
+
+/* Titulo de cada tarjeta de solicitud. Puede ser h2 o h3 segun la pagina, pero se ve igual. */
+.titulo-tarjeta {
+    color: var(--azul-oscuro);
+    font-size: 19px;
+    font-weight: bold;
+}
+.detalle h3,
+.detalle h4 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+/* Materias del tutor como lista: el lector de pantalla las cuenta y las separa. */
+.chips {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+}
+
+/* En el celular cada dato de la tabla muestra el nombre de su columna. */
+@media (max-width: 600px) {
+    .tabla td[data-etiqueta]::before {
+        content: attr(data-etiqueta) ": ";
+        font-weight: 600;
+        color: var(--azul-oscuro);
+    }
+}
+
+/* Espacio entre una tarjeta y el subtitulo que sigue. */
+.tarjeta + h2 {
+    margin-top: 32px;
+}
+
+/* En el celular la tabla y su cuerpo tambien ocupan todo el ancho. */
+@media (max-width: 600px) {
+    .tabla,
+    .tabla tbody {
+        display: block;
+        width: 100%;
+    }
+}
